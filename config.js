@@ -1,0 +1,32 @@
+// ─────────────────────────────────────────────────────────────
+//  THE DROP: Holiday Edition  ·  settings
+// ─────────────────────────────────────────────────────────────
+// 1) Paste your Firebase web config here (see README.md, 10 minutes, free).
+//    Until you do, the game runs in DEMO MODE with elf bots.
+export const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  databaseURL: "PASTE_HERE",   // looks like https://your-project-default-rtdb.firebaseio.com
+  projectId: "PASTE_HERE",
+  appId: "PASTE_HERE",
+};
+
+// 2) Game rules. Change freely.
+export const settings = {
+  rounds: 15,
+  pickSeconds: 20,     // everyone picks a landing slot
+  stopSeconds: 10,     // the Dropper (rounds 1-8) or The House (rounds 9-15) controls Santa's arm
+  demoBots: 8,         // bots used when Firebase isn't set up
+};
+
+// 3) Voices and crowd clips. Drop MP3s with these exact names into /audio and they
+//    play automatically. Any file that's missing falls back to the built-in voice.
+//    The lines to record are in audio/VOICE-SCRIPT.md.
+export const customAudio = {
+  rounds: Object.fromEntries(Array.from({ length: 14 }, (_, i) => [i + 1, `audio/round-${i + 1}.mp3`])),
+  finalRound: "audio/final-round.mp3",
+  story: [1, 2, 3, 4, 5].map(n => `audio/story-${n}.mp3`),   // the 5 storybook pages
+  twist: "audio/twist.mp3",
+  applause: [],        // e.g. ["audio/clap-1.mp3", "audio/clap-2.mp3"]  (cycled per round)
+  amazed: "",          // e.g. "audio/amazed-crowd.mp3"  (1st place reveal)
+};

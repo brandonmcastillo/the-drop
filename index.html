@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Drop: Holiday Edition</title>
+<meta name="claude:search" content="The Drop: Holiday Edition is a Christmas party game host screen. A 3D peg board in a snowy night scene drops an ornament from Santa's arm while players pick landing slots on their phones for points over 15 rounds. It resembles Plinko and TV party games, with a storybook intro, a leaderboard called The House and a pause menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/host.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div id="hudRound" class="pill"></div>
+    <div id="hudMsg"></div>
+    <div id="hudTimer"></div>
+  </div>
+  <div id="hudPlayers"></div>
+</div>
+
+<div id="announce" class="hidden"><div id="annText"></div><div id="annSub"></div></div>
+<div id="result" class="hidden"></div>
+<div id="pausedTag" class="hidden">Paused</div>
+
+<section id="lobby" class="screen">
+  <div class="lobby-card">
+    <div class="lobby-left">
+      <h1 class="title">The Drop</h1>
+      <div class="subtitle">✦ Holiday Edition ✦</div>
+      <p class="blurb">A party game for 2 to 20. Pick where Santa's ornament will land, score up to 5 points a round, 15 rounds.</p>
+      <div id="demoNote" class="note hidden"></div>
+      <div class="btnrow">
+        <button id="startBtn" class="btn big">Start the game</button>
+        <button id="resumeBtn" class="btn ghost hidden"></button>
+      </div>
+      <div class="hint">Press <kbd>Esc</kbd> any time for the menu</div>
+    </div>
+    <div class="lobby-right" id="joinBox">
+      <div class="join-title">Join The Workshop</div>
+      <canvas id="qr" width="260" height="260"></canvas>
+      <div class="codeLabel">Room code</div>
+      <div id="roomCode" class="code">····</div>
+      <div id="joinUrl" class="url"></div>
+    </div>
+  </div>
+  <div id="lobbyPlayers" class="players"></div>
+</section>
+
+<section id="book" class="screen hidden">
+  <div class="book">
+    <div class="page left"><div id="bookArt" class="art"></div><div id="bookNum" class="pnum"></div></div>
+    <div class="page right"><h2 id="bookTitle"></h2><p id="bookText"></p><div class="bookbtns"><button id="bookSkip" class="btn ghost small">Skip story</button><button id="bookNext" class="btn small">Turn the page ➜</button></div></div>
+  </div>
+</section>
+
+<section id="twist" class="screen hidden">
+  <div class="twist-card">
+    <div class="twist-kicker">Plot twist</div>
+    <h2>The House takes over</h2>
+    <p>From now on, one player each round becomes <b>The House</b>.</p>
+    <p>The House slides Santa's hand to any spot from their phone. When the 10 seconds run out, Santa lets go on his own.</p>
+    <p class="small">The bounce is still anybody's guess.</p>
+  </div>
+</section>
+
+<section id="house" class="screen hidden">
+  <div class="house-head"><h2>The House</h2><div id="houseSub"></div></div>
+  <div class="house-wrap"><div id="houseList"></div></div>
+  <div id="houseBtns" class="btnrow hidden"><button id="againBtn" class="btn">Play again</button><button id="endBtn" class="btn ghost">End game &amp; erase photos</button></div>
+  <div id="confetti"></div>
+</section>
+
+<section id="menu" class="screen hidden">
+  <div class="menu-card">
+    <h2>Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <button id="mResume" class="btn">▶ Resume</button>
+        <button id="mMute" class="btn ghost">🔊 Sound: on</button>
+        <button id="mReset" class="btn ghost">↺ Reset game</button>
+        <button id="mEnd" class="btn danger">End game &amp; erase photos</button>
+        <label class="toggle"><input type="checkbox" id="mJoin"> Let new players join</label>
+        <div id="mJoinInfo" class="url"></div>
+      </div>
+      <div class="menu-col wide">
+        <div class="menu-sub">Participants</div>
+        <div id="mPlayers"></div>
+        <button id="mBot" class="btn ghost small">+ Add a bot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ask" class="screen hidden"><div class="ask-card"><p id="askText"></p><div class="btnrow"><button id="askNo" class="btn ghost">Cancel</button><button id="askYes" class="btn">Yes</button></div></div></section>
+
+<div id="fatal" class="hidden"></div>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>
