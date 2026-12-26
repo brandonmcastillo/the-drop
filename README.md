@@ -43,7 +43,7 @@ GitHub Pages on a **private** repo needs a paid GitHub plan. On the free plan th
 ## Security and privacy
 
 - **No secrets live in this repo.** The Firebase web config is an identifier, not a password. Google documents it as safe to ship in client code. Access is controlled by the database rules.
-- **Database rules (`database.rules.json`)** enforce: sign-in required, players can write only their own profile and picks, only the room's host can write scores and game state, nobody can list rooms, and names, photos and picks are size and type checked.
+- **Database rules (`database.rules.json`)** enforce: sign-in required, players can write only their own profile and picks (and only while joining or picking is open), only the current Dropper or House can control Santa's arm, only the room's host can write scores and game state, nobody can list rooms, and names, photos and picks are size and type checked.
 - **Recommended extra lock:** in Google Cloud Console > APIs & Services > Credentials, edit the browser key and restrict it to the HTTP referrer `https://<your-user>.github.io/*`. Also add your GitHub Pages domain under Firebase Authentication > Settings > Authorized domains.
 - **Photos** are shrunk to 160 px on the phone, stored only in the game room, and erased when the host picks "End game & erase photos". The host laptop also erases its older rooms the next time it opens the page.
 - Room codes are 4 letters. Anyone at the party with the code can join while joining is open, and joining closes when the game starts.
