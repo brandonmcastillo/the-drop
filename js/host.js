@@ -134,7 +134,7 @@ const PAGES = [
   ['📱', 'Pick your spot', 'Each round, look at your phone and choose the slot where you think the ornament will land. You have 20 seconds. Tapped the wrong one? Tap another before the clock runs out. No pick means no points.'],
   ['🎅', 'The Dropper', 'Every round, one player becomes The Dropper. Once all the picks are in, Santa\'s arm glides back and forth, and The Dropper has 10 seconds to tap and let the ornament go.'],
   ['⭐', 'Winning points', 'A direct hit earns 5 points. One slot away earns 4, then 3, then 2, then 1. Share a slot with a friend and you both score. The wall grows taller every round, so the drop gets wilder.'],
-  ['🏠', 'The House', 'Halfway through, a twist arrives and The House takes over. The standings are kept in The House too. After 15 rounds, whoever sits on top wins the night. Good luck, and happy holidays!'],
+  ['🏠', 'The House', 'Halfway through, a twist arrives and The House takes over. The standings are kept in The House too. Whoever sits on top wins the night. Good luck, and happy holidays!'],
 ];
 async function storybook() {
   phase = 'book'; pushState({ phase: 'book' }); hideAll(); show('book'); stage.setView('overview');
@@ -390,6 +390,7 @@ async function boot() {
   for (let i = 0; i < bots; i++) addBot();
   renderPlayers();
 
+  $('blurb').textContent = `A party game for 2 to 20. Pick where Santa's ornament will land, score up to 5 points a round, ${TOTAL} rounds.`;
   $('startBtn').onclick = () => startGame(1);
   $('bookNext').onclick = () => { advance = true; }; $('bookSkip').onclick = () => { advance = 'skip'; };
   $('againBtn').onclick = toLobby; $('endBtn').onclick = endGame;

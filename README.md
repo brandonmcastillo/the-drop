@@ -12,10 +12,10 @@ No build step, no server, no paid services. Plain HTML, CSS and JavaScript modul
 1. Players scan the QR code, type a name, snap a photo, and pick 1 of 16 Christmas themes.
 2. The host presses **Start**. A storybook explains the rules.
 3. Each round, everyone has **20 seconds** to pick a landing slot (tap another slot to change it). No pick means 0 points.
-4. **Rounds 1 to 8, The Dropper:** one player gets 10 seconds to tap DROP and stop Santa's sliding arm.
-5. **Rounds 9 to 15, The House:** a twist screen appears at halftime. One player slides Santa's hand anywhere from their phone, and it releases on its own when the 10 seconds run out.
+4. **Rounds 1 to 6, The Dropper:** one player gets 10 seconds to tap DROP and stop Santa's sliding arm.
+5. **Rounds 7 to 12, The House:** a twist screen appears at halftime. One player slides Santa's hand anywhere from their phone, and it releases on its own when the 10 seconds run out.
 6. Scoring by distance from the landing slot: **5, 4, 3, 2, 1**. Players who share a slot all score.
-7. The board grows from 7 slots and 6 rows to 15 slots and 22 rows, so drops take longer each round (about 4 seconds in round 1, about 12 in round 15).
+7. The board grows from 7 slots and 6 rows to 15 slots and 22 rows, so drops take longer each round (about 4 seconds in round 1, about 12 in the final round).
 8. The leaderboard, called **The House**, appears at halftime and at the end. Phones show only your own rank, your +/- movement, and the players right above and below you.
 
 Press **Esc** on the host for the menu: pause, sound, reset, drop a player, let new players join, end the game.

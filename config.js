@@ -16,9 +16,9 @@ export const firebaseConfig = {
 
 // 2) Game rules. Change freely.
 export const settings = {
-  rounds: 15,
+  rounds: 12,
   pickSeconds: 20,     // everyone picks a landing slot
-  stopSeconds: 10,     // the Dropper (rounds 1-8) or The House (rounds 9-15) controls Santa's arm
+  stopSeconds: 10,     // the Dropper (first half) or The House (second half) controls Santa's arm
   demoBots: 8,         // bots used when Firebase isn't set up
 };
 
