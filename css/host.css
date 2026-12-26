@@ -79,7 +79,7 @@ kbd{background:#fff;color:#123;border-radius:6px;padding:.05em .45em;font-weight
 .house-head h2{font:700 clamp(40px,6vw,90px) "Mountains of Christmas",Georgia,serif;margin:0;color:#fff;text-shadow:0 4px 0 var(--red)}
 #houseSub{color:var(--gold);font-weight:900;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(13px,1.4vw,22px)}
 .house-wrap{flex:1;width:min(900px,94vw);overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
-#houseList{display:flex;flex-direction:column;gap:calc(var(--rh,56px)*.12);padding:8px 0}
+#houseList{display:grid;grid-auto-flow:column;column-gap:18px;row-gap:calc(var(--rh,56px)*.12);padding:8px 0}
 .row{display:flex;align-items:center;gap:.7em;height:var(--rh,56px);background:rgba(255,255,255,.1);border-radius:999px;padding:0 1.1em 0 .4em;font-weight:900;font-size:calc(var(--rh,56px)*.42);backdrop-filter:blur(4px)}
 .row .rk{width:2.2em;text-align:center;color:var(--gold)}
 .row img{height:82%;aspect-ratio:1;border-radius:50%}
@@ -87,8 +87,8 @@ kbd{background:#fff;color:#123;border-radius:6px;padding:.05em .45em;font-weight
 .row .dl{font-size:.75em;min-width:3em;text-align:center;border-radius:999px;padding:.05em .5em}
 .dl.up{background:#2dd47a;color:#04210f}.dl.down{background:#ff5964;color:#2b0007}.dl.same{opacity:.4}
 .row .sc{min-width:2.5em;text-align:right}
-.row.first{background:linear-gradient(90deg,#ffd166,#ff9f1c);color:#3a2500;box-shadow:0 0 50px rgba(255,209,102,.8);transform:scale(1.03)}
-.row.first .rk{color:#7d0f1e}.row.first .rk::before{content:"👑 "}
+.row.first{background:linear-gradient(90deg,#ffd166,#ff9f1c);color:#3a2500;box-shadow:0 0 50px rgba(255,209,102,.8)}
+.row.first .rk{color:#7d0f1e}.row.first .rk::before{content:"👑";margin-right:.15em}
 #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -107,3 +107,9 @@ kbd{background:#fff;color:#123;border-radius:6px;padding:.05em .45em;font-weight
 .ask-card{background:#0f2242;border:4px solid var(--gold);border-radius:24px;padding:26px 32px;max-width:520px;text-align:center;font-weight:800;font-size:20px}
 .ask-card .btnrow{justify-content:center;margin-top:8px}
 .book .btn.ghost{color:#7d0f1e;background:rgba(125,15,30,.08);box-shadow:inset 0 0 0 2px rgba(125,15,30,.45)}
+
+#house{background:radial-gradient(ellipse at center,rgba(7,18,42,.88),rgba(7,18,42,.96))}
+#houseList{padding-left:10px;padding-right:10px}
+.row.first .rk{width:3em;white-space:nowrap}
+.house-wrap.wide{width:min(1300px,94vw)}
+.row{min-width:0}

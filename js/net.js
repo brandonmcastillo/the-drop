@@ -15,7 +15,9 @@ export async function initNet(cfg, { local = false } = {}) {
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`),
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
   ]);
-  const app = initializeApp(cfg), d = db.getDatabase(app);
+  // ?as=2 gives this tab its own player identity, so two players can be tested in one browser
+  const as = new URLSearchParams(location.search).get('as');
+  const app = as ? initializeApp(cfg, 'as-' + as) : initializeApp(cfg), d = db.getDatabase(app);
   // Anonymous sign-in gives every device a private id. The database rules use it so
   // players can only write their own picks and only the host can write scores.
   const cred = await auth.signInAnonymously(auth.getAuth(app));

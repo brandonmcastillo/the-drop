@@ -67,6 +67,8 @@ index.html?local=1&bots=5
 play.html?local=1&room=CODE
 ```
 
+Add `&as=2` to a phone link to test a second player in the same browser. `?no3d=1` on the host skips the 3D board.
+
 `?bots=N` adds bot players in any mode. The host tab has to stay visible, since browsers pause animation in hidden tabs.
 
 ## Files

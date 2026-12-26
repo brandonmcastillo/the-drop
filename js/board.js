@@ -103,7 +103,7 @@ export class Stage {
     for (let i = 1; i < S; i++) { add(new THREE.BoxGeometry(0.1, BIN_TOP, 0.7), m.white, i, BIN_TOP / 2, 0); add(new THREE.SphereGeometry(0.075, 12, 8), m.gold, i, BIN_TOP, 0.2); }
     // slot numbers
     for (let i = 0; i < S; i++) {
-      const t = canvasTex(128, 128, (c) => { c.fillStyle = i % 2 ? '#0f5a3a' : '#a3162a'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#ffe28a'; c.font = '800 84px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), 64, 70); });
+      const t = canvasTex(128, 128, (c) => { c.fillStyle = i % 2 ? '#0f5a3a' : '#a3162a'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#ffe28a'; c.font = `800 ${i > 8 ? 66 : 84}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), 64, 70, 92); });
       add(new THREE.PlaneGeometry(0.9, BIN_TOP), new THREE.MeshBasicMaterial({ map: t }), i + 0.5, BIN_TOP / 2, -0.31);
     }
     // pegs

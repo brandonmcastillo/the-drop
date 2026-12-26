@@ -163,7 +163,7 @@ async function announce(r) {
 async function playRound(r) {
   round = r; L = roundLayout(r, TOTAL); sim = null; holding = true; armTarget = null; stopFlag = false; picks = new Map();
   stage.buildBoard(L); stage.setView('overview'); show('result', false);
-  phase = 'announce'; const mode = r > HALF ? 'aim' : 'tap'; role = nextRole(mode);
+  phase = 'announce'; show('hudPlayers'); const mode = r > HALF ? 'aim' : 'tap'; role = nextRole(mode);
   $('hudRound').textContent = r === TOTAL ? 'Final round' : `Round ${r} of ${TOTAL}`; setMsg(''); renderPlayers();
   pushState({ phase: 'announce', round: r, total: TOTAL, slots: L.slots, role: { id: role.id, name: role.name, mode }, result: null, paused: false });
   await announce(r);
@@ -208,7 +208,7 @@ async function playRound(r) {
   const slot = sim.slot; audio.land(); stage.highlightSlot(slot);
 
   // 4) reveal + score
-  phase = 'reveal';
+  phase = 'reveal'; show('hudPlayers', false);
   const entries = [], bull = [], near = [];
   for (const [id, p] of players) {
     const s = scores.get(id), pk = picks.has(id) ? picks.get(id) : -1, pts = pointsFor(pk, slot);
@@ -226,13 +226,15 @@ async function playRound(r) {
   pushState({ phase: 'reveal', result: { slot } });
   await wait(0.5); audio.applause(r);
   await wait(7.5);
-  show('result', false);
+  show('result', false); show('hudPlayers');
 }
 
 function renderHouse(sub, final) {
   const list = rank(false), box = $('houseList'); box.replaceChildren(); $('houseSub').textContent = sub;
   const wrapH = $('house').clientHeight - $('house').querySelector('.house-head').offsetHeight - (final ? 150 : 70);
-  const rh = Math.max(26, Math.min(64, Math.floor(wrapH / Math.max(1, list.length) / 1.12)));
+  const cols = list.length > 20 ? 3 : list.length > 10 ? 2 : 1, per = Math.ceil(list.length / cols);   // big groups split into columns so nobody is cut off
+  const rh = Math.max(18, Math.min(64, Math.floor((wrapH - 24) / Math.max(1, per) / 1.14)));
+  box.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`; box.style.gridTemplateRows = `repeat(${per}, auto)`; box.parentElement.classList.toggle('wide', cols > 1);
   box.style.setProperty('--rh', rh + 'px');
   for (const [id, s] of list) {
     const p = players.get(id), row = el('div', 'row'); row.dataset.rank = s.rank;
@@ -354,7 +356,8 @@ function frame(now) {
 // ── boot ────────────────────────────────────────────────────
 async function boot() {
   audio = new AudioKit(customAudio);
-  try { stage = new Stage($('stage')); } catch (e) { console.error(e); show('fatal'); $('fatal').textContent = 'This browser could not start 3D graphics (WebGL). Try Chrome or Edge on the host laptop.'; return; }
+  if (qs.has('no3d')) stage = new Proxy({}, { get: () => () => {} });   // test mode: rules and phones only, no board
+  else try { stage = new Stage($('stage')); } catch (e) { console.error(e); show('fatal'); $('fatal').textContent = 'This browser could not start 3D graphics (WebGL). Try Chrome or Edge on the host laptop.'; return; }
   stage.buildBoard(L); requestAnimationFrame(frame);
   const local = qs.has('local');
   try { net = await initNet(firebaseConfig, { local }); } catch (e) { console.error(e); net = null; $('demoNote').textContent = /auth\//.test(e.code || '') ? 'Firebase sign-in failed. In the Firebase console open Authentication > Sign-in method and enable Anonymous. Running in demo mode with bots.' : 'Could not reach Firebase. Check config.js and your connection. Running in demo mode with bots.'; show('demoNote'); }
