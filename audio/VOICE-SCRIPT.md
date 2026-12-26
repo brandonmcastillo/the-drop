@@ -1,7 +1,7 @@
 # Voice script
 
 Generate or record each line, save it as an MP3 with the exact file name, and drop it in this folder.
-No code changes needed. Missing files fall back to the browser voice. Keep round clips under 10 seconds and story pages under 35.
+No code changes needed. Missing files fall back to the browser voice. Keep round clips under 13 seconds and story pages under 35.
 
 ## Santa (deep, warm, jolly)
 

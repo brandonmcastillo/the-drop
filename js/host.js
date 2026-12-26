@@ -156,7 +156,7 @@ async function announce(r) {
   t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
   $('annSub').textContent = `${role.title}: ${role.name}`;
   let said = false; audio.announceRound(r, TOTAL).then(() => { said = true; });
-  const t0 = clock; await waitUntil(() => said && clock - t0 > 2.2, 11);
+  const t0 = clock; await waitUntil(() => said && clock - t0 > 2.2, 14);
   show('announce', false);
 }
 
