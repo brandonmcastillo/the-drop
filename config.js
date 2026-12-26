@@ -3,13 +3,28 @@
 // ─────────────────────────────────────────────────────────────
 // 1) Paste your Firebase web config here (see README.md, 10 minutes, free).
 //    Until you do, the game runs in DEMO MODE with elf bots.
-export const firebaseConfig = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  databaseURL: "PASTE_HERE",   // looks like https://your-project-default-rtdb.firebaseio.com
-  projectId: "PASTE_HERE",
-  appId: "PASTE_HERE",
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBtLB0lih0JNMbrarV2B_8cUzGH6Lkbv3Y",
+  authDomain: "the-drop-990ab.firebaseapp.com",
+  databaseURL: "https://the-drop-990ab-default-rtdb.firebaseio.com",
+  projectId: "the-drop-990ab",
+  storageBucket: "the-drop-990ab.firebasestorage.app",
+  messagingSenderId: "869050524805",
+  appId: "1:869050524805:web:f2aab64122e05041d975ec",
+  measurementId: "G-7FWGF2HC80"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 
 // 2) Game rules. Change freely.
 export const settings = {
