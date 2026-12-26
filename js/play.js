@@ -126,7 +126,7 @@ function render(scoresOnly = false) {
   }
   else if (ph === 'drop') { B.textContent = 'It\'s dropping!'; body.append(el('div', 'huge', '🔴')); say('Eyes on the big screen.', myPick.slot >= 0 ? `Your pick: slot ${myPick.slot + 1}` : 'No pick this round'); }
   else if (ph === 'reveal') { const s = scores[pid], slot = state.result ? state.result.slot + 1 : '?'; B.textContent = `It landed in slot ${slot}`;
-    const pts = s ? s.l : 0; body.append(el('div', 'pts', `+${pts}`)); say(pts === 5 ? 'Direct hit!' : pts > 0 ? 'So close!' : (s && s.p >= 0 ? 'Not this time.' : 'No pick, no points.'), s && s.p >= 0 ? `You picked slot ${s.p + 1}` : ''); }
+    const pts = s ? s.l : 0; body.append(el('div', 'pts', `+${pts}`)); say(pts === 5 ? 'Direct hit!' : pts === 4 ? 'So close!' : pts > 1 ? 'Not bad!' : pts === 1 ? 'Just squeaked in!' : (s && s.p >= 0 ? 'Not this time.' : 'No pick, no points.'), s && s.p >= 0 ? `You picked slot ${s.p + 1}` : ''); }
   else if (ph === 'checkin' || ph === 'final') { const s = scores[pid]; B.textContent = ph === 'final' ? 'Final standings' : 'Halfway check-in'; body.append(el('div', 'huge', s && s.r === 1 ? '👑' : '🏠')); say(s ? `You're #${s.r} with ${s.s} points` : '', ph === 'final' ? (s && s.r === 1 ? 'You won The Drop!' : 'Thanks for playing!') : 'Full standings are on the big screen.'); }
   else if (ph === 'twist') { B.textContent = 'Plot twist!'; body.append(el('div', 'huge', '🏠')); say('The House takes over.', 'From now on, one player steers Santa\'s hand each round.'); }
 }
