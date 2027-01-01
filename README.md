@@ -7,6 +7,14 @@ A Christmas party game for 2 to 20 players. One laptop or TV shows a 3D peg boar
 
 No build step, no server, no paid services. Plain HTML, CSS and JavaScript modules.
 
+## Also in this repo: Reindeer Races
+
+A New Year's Eve race for 1 to 20 players, in `reindeer/`. Open `https://<your-user>.github.io/<repo>/reindeer/` on the laptop. It uses the same Firebase project, rules, and `config.js`, so there's nothing extra to set up.
+
+- **Tap to run.** Steady, quick tapping (about 7 taps a second) is best. Tap too wildly and the heat bar fills and your reindeer stumbles.
+- **5 races count down from 11:55 PM,** then the Midnight Final is worth double points.
+- Test it in one browser with `reindeer/?local=1&bots=5`. Race length, points, and tap balance live in `reindeer/run.js`.
+
 ## How a game runs
 
 1. Players scan the QR code, type a name, snap a photo, and pick 1 of 16 Christmas themes.

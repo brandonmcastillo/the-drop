@@ -45,6 +45,7 @@ async function join() {
   try {
     const st = await net.get(`rooms/${r}/state`);
     if (!st) { err.textContent = 'No game found with that code.'; return; }
+    if (st.game === 'reindeer') { err.textContent = 'That code is for Reindeer Races. Scan the QR code on that screen.'; return; }
     const exists = await net.get(`rooms/${r}/players/${net.uid}/name`);
     if (!exists && !st.joinOpen) { err.textContent = 'This game already started. Ask the host to open joining from the menu (Esc).'; return; }
     room = r; pid = net.uid; me.name = name;

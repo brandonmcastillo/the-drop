@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reindeer Races: Race to Midnight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/host.css">
+<link rel="stylesheet" href="race.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top"><div id="hudRound" class="pill"></div><div id="hudMsg"></div><div id="hudClock"></div></div>
+  <div id="ranks"></div>
+  <div id="bar"><div id="barIn"></div></div>
+</div>
+<div id="count" class="hidden"></div>
+<div id="announce" class="hidden"><div id="annText"></div><div id="annSub"></div></div>
+<div id="result" class="hidden"></div>
+<div id="pausedTag" class="hidden">Paused</div>
+
+<section id="lobby" class="screen">
+  <div class="lobby-card">
+    <div class="lobby-left">
+      <h1 class="title">Reindeer Races</h1>
+      <div class="subtitle">✦ Race to Midnight ✦</div>
+      <p class="blurb" id="blurb"></p>
+      <div id="demoNote" class="note hidden"></div>
+      <div class="btnrow"><button id="startBtn" class="btn big">Start the races</button><button id="resumeBtn" class="btn ghost hidden"></button></div>
+      <div class="hint">Press <kbd>Esc</kbd> any time for the menu</div>
+    </div>
+    <div class="lobby-right" id="joinBox">
+      <div class="join-title">Join the Stable</div>
+      <canvas id="qr" width="260" height="260"></canvas>
+      <div class="codeLabel">Room code</div><div id="roomCode" class="code">····</div><div id="joinUrl" class="url"></div>
+    </div>
+  </div>
+  <div id="lobbyPlayers" class="players"></div>
+</section>
+
+<section id="how" class="screen hidden">
+  <h2 class="how-title">How to race</h2>
+  <div class="how-cards">
+    <div class="how-card"><div class="ico">👇</div><h3>Tap to run</h3><p>Tap your phone to gallop. Use two thumbs. Steady and quick is best.</p></div>
+    <div class="how-card"><div class="ico">🔥</div><h3>Watch the heat</h3><p>Tap too wildly and the bar fills up. Hit the top and your reindeer stumbles.</p></div>
+    <div class="how-card"><div class="ico">🎆</div><h3>Race to midnight</h3><p>Five races, then the Midnight Final, where every place is worth double.</p></div>
+  </div>
+  <button id="howNext" class="btn big">Saddle up! ➜</button>
+</section>
+
+<section id="house" class="screen hidden">
+  <div class="house-head"><h2 id="houseTitle">Standings</h2><div id="houseSub"></div></div>
+  <div class="house-wrap"><div id="houseList"></div></div>
+  <div id="houseBtns" class="btnrow hidden"><button id="againBtn" class="btn">Play again</button><button id="endBtn" class="btn ghost">End game &amp; erase photos</button></div>
+</section>
+<div id="confetti"></div>
+
+<section id="menu" class="screen hidden">
+  <div class="menu-card"><h2>Menu</h2><div class="menu-grid">
+    <div class="menu-col">
+      <button id="mResume" class="btn">▶ Resume</button><button id="mMute" class="btn ghost">🔊 Sound: on</button><button id="mReset" class="btn ghost">↺ Reset game</button><button id="mEnd" class="btn danger">End game &amp; erase photos</button>
+      <label class="toggle"><input type="checkbox" id="mJoin"> Let new players join</label><div id="mJoinInfo" class="url"></div>
+    </div>
+    <div class="menu-col wide"><div class="menu-sub">Racers</div><div id="mPlayers"></div><button id="mBot" class="btn ghost small">+ Add a bot</button></div>
+  </div></div>
+</section>
+<section id="ask" class="screen hidden"><div class="ask-card"><p id="askText"></p><div class="btnrow"><button id="askNo" class="btn ghost">Cancel</button><button id="askYes" class="btn">Yes</button></div></div></section>
+<div id="fatal" class="hidden"></div>
+<script type="module" src="host.js"></script>
+</body>
+</html>
