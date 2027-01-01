@@ -88,7 +88,7 @@ async function playRace(r) {
   for (const p of players.values()) { const i = face(p); i.dataset.id = p.id; $('barIn').append(i); }
   await wait(0.9); show('count', false);
   await waitUntil(() => R.endAt != null && R.t >= R.endAt, 90);
-  R.live = false; phase = 'finish'; if (off) off(); for (const q of R.run.values()) { q.v = 0; q.stumble = false; }
+  R.live = false; phase = 'finish'; $('hudMsg').textContent = ''; if (off) off(); for (const q of R.run.values()) { q.v = 0; q.stumble = false; }
 
   // places: finishers in order, then everyone else by distance
   const rest = [...R.run].filter(([, q]) => !q.place).sort((a, b) => b[1].x - a[1].x); for (const [id, q] of rest) { R.order.push(id); q.place = R.order.length; }
